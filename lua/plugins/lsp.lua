@@ -118,6 +118,13 @@ return {
             vim.notify("Hover automático: " .. tostring(vim.g.hover_automatico))
           end, "alternar hover automático")
 
+          -- C/C++: alterna entre o .c/.cpp e o header
+          if client and client.name == "clangd" then
+            -- a formatação ao digitar do clangd usaria 2 espaços; o conform já formata ao salvar
+            vim.lsp.on_type_formatting.enable(false, { client_id = client.id })
+            map("o", "<cmd>LspClangdSwitchSourceHeader<cr>", "alternar source/header")
+          end
+
           -- Dicas de parâmetros ao digitar
           require("lsp_signature").on_attach({
             bind = true,

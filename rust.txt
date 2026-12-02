@@ -1,0 +1,85 @@
+PROJETO RUST
+============
+LSP: rust-analyzer (+ clippy pedantic)    formatador: rustfmt
+Config no nvim: lua/lsp/servers/rust.lua
+
+ESTRUTURA (o cargo cria quase tudo)
+-----------------------------------
+meu_projeto/
+  Cargo.toml      nome, versão, edição e dependências do projeto
+  Cargo.lock      versões exatas usadas (gerado; em programa, vai para o git)
+  src/main.rs     programa (executável)
+  src/lib.rs      biblioteca (código reutilizável), se houver
+  tests/          testes de integração
+  target/         saída da compilação (pode apagar; fora do git)
+  .gitignore      já vem com /target
+
+INSTALAR (uma vez na máquina)
+-----------------------------
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+rustup component add clippy rustfmt rust-src
+sudo apt install build-essential
+
+  rustup      instala e atualiza o Rust
+  cargo       cria, compila, testa e baixa dependências
+  clippy      lint (sugestões e erros comuns)
+  rustfmt     formatador
+  rust-src    código da biblioteca padrão; o rust-analyzer precisa
+  build-essential   o linker que o Rust usa
+
+CRIAR DO ZERO
+-------------
+cargo new meu_projeto          executável (já faz git init, se fora de um repo)
+cargo new --lib minha_lib      biblioteca
+cd meu_projeto && nvim .
+
+O rust-analyzer só funciona dentro de um projeto com Cargo.toml.
+Um .rs solto não tem autocomplete completo.
+
+USAR NO DIA A DIA
+-----------------
+cargo run                compila e roda
+cargo run -- a b         passa argumentos ao programa
+cargo check              só confere erros (bem mais rápido)
+cargo test               testes
+cargo clippy             lint no terminal
+cargo clippy -- -W clippy::pedantic     igual ao do nvim
+cargo fmt                formata (o nvim já faz ao salvar)
+cargo build --release    versão otimizada, em target/release/
+cargo doc --open         documentação do projeto e das dependências
+
+ATUALIZAR O PROJETO
+-------------------
+cargo add serde --features derive   adiciona dependência (edita o Cargo.toml)
+cargo add --dev nome                dependência só para testes
+cargo remove serde                  remove
+cargo update                        atualiza dentro das versões permitidas
+                                    pelo Cargo.toml (muda o Cargo.lock)
+Versão maior nova (1.x -> 2.x)      rode cargo add nome@2 e corrija o que quebrar
+rustup update                       atualiza o próprio Rust
+cargo clean                         apaga target/ (libera espaço)
+
+Mudar de edição (ex.: 2021 -> 2024):
+  cargo fix --edition      (com o git limpo)
+  troque edition = "2024" no Cargo.toml
+  cargo test
+
+Depois de mexer em dependências, se o nvim não perceber: <leader>lR.
+
+ARQUIVOS OPCIONAIS
+------------------
+rustfmt.toml  (estilo)
+max_width = 100
+
+No Cargo.toml, para desligar um lint chato do pedantic neste projeto:
+[lints.clippy]
+module_name_repetitions = "allow"
+
+  Como o nvim liga o pedantic pela linha de comando, ele pode vencer o
+  Cargo.toml. Se o aviso continuar, use no topo do main.rs ou lib.rs:
+  #![allow(clippy::nome_do_lint)]
+
+rust-toolchain.toml  (trava a versão do Rust do projeto)
+[toolchain]
+channel = "1.96.0"
+components = ["clippy", "rustfmt", "rust-src"]

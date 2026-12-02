@@ -76,6 +76,7 @@ Com <leader>l:
 <leader>lu      usos da palavra (find usages)
 <leader>li      ir para a implementação
 <leader>lt      ir para a definição do tipo
+<leader>lo      alternar entre source e header (só C/C++)
 <leader>ld      mostrar o erro/aviso da linha
 <leader>lp      painel de problemas do projeto (Trouble)
 <leader>lx      alternar modo "chato" de diagnostics

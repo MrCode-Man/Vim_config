@@ -1,0 +1,112 @@
+PROJETO PYTHON
+==============
+LSP: basedpyright (tipos) + ruff (lint)    formatador: ruff
+Config no nvim: lua/lsp/servers/python.lua
+
+ESTRUTURA
+---------
+meu_projeto/
+  .venv/                 ambiente virtual: as bibliotecas deste projeto (fora do git)
+  src/main.py            código
+  tests/test_main.py     testes
+  pyproject.toml         configuração das ferramentas
+  requirements.txt       bibliotecas que o programa precisa para rodar
+  requirements-dev.txt   ferramentas só de desenvolvimento
+  .gitignore             o que o git ignora
+
+INSTALAR (uma vez na máquina)
+-----------------------------
+sudo apt install python3 python3-venv python3-pip
+
+CRIAR DO ZERO
+-------------
+mkdir -p meu_projeto/src meu_projeto/tests
+cd meu_projeto
+git init
+python3 -m venv .venv           cria o ambiente virtual
+source .venv/bin/activate       ativa (o prompt mostra (.venv)); sair: deactivate
+touch requirements.txt
+
+Por que venv: cada projeto tem suas próprias versões de biblioteca, sem
+bagunçar o Python do sistema (o Ubuntu nem deixa dar pip install fora dele).
+
+1) requirements-dev.txt:
+
+-r requirements.txt
+pytest
+ruff
+basedpyright
+
+   pytest roda testes; ruff e basedpyright são os mesmos do nvim, mas no terminal.
+
+pip install -r requirements-dev.txt
+
+2) pyproject.toml:
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "C4", "PERF", "RUF", "PL", "N", "PTH", "ASYNC"]
+ignore = ["PLR2004", "PLR0911", "PLR0912", "PLR0913", "PLR0915"]
+
+[tool.basedpyright]
+typeCheckingMode = "standard"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+   Repete as regras do nvim para o terminal acusar o mesmo que o editor.
+   No editor, as regras do ruff definidas no nvim têm prioridade sobre estas.
+   pythonpath deixa os testes importarem o que está em src/.
+
+3) src/main.py:
+
+def soma(a: int, b: int) -> int:
+    return a + b
+
+
+if __name__ == "__main__":
+    print(soma(1, 2))
+
+4) tests/test_main.py:
+
+from main import soma
+
+
+def test_soma() -> None:
+    assert soma(1, 2) == 3
+
+5) .gitignore:
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+NO NVIM
+-------
+Abra o nvim na raiz do projeto: o basedpyright acha a pasta .venv sozinho.
+Ativar antes (source .venv/bin/activate && nvim .) também vale, e é preciso
+se o venv tiver outro nome ou ficar fora da pasta do projeto.
+Instalou algo com o nvim aberto e o import continua vermelho: <leader>lR.
+
+USAR NO DIA A DIA
+-----------------
+python src/main.py      roda
+pytest                  testes
+ruff check .            lint          (ruff check --fix .  corrige o que der)
+ruff format .           formata       (o nvim já faz ao salvar)
+basedpyright            confere os tipos do projeto todo
+
+ATUALIZAR O PROJETO
+-------------------
+Nova biblioteca     escreva o nome em requirements.txt
+                    pip install -r requirements.txt
+Fixar versão        no arquivo: requests==2.32.3   (ou >=2.32)
+                    pip show requests   mostra a versão instalada
+Ver o que está velho      pip list --outdated
+Atualizar                 pip install -U -r requirements-dev.txt
+Remover                   apague do arquivo e: pip uninstall nome
+Venv quebrado ou moveu a pasta do projeto:
+  deactivate; rm -rf .venv; python3 -m venv .venv
+  source .venv/bin/activate; pip install -r requirements-dev.txt
+
+Clonou o projeto em outra máquina: criar o venv, ativar e dar o pip install.

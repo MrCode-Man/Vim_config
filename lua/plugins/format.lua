@@ -36,6 +36,17 @@ return {
         cpp = { "clang-format" },
         ["_"] = { "trim_whitespace" },
       },
+      formatters = {
+        -- sem .clang-format no projeto, usa 4 espacos (o padrao LLVM seria 2)
+        ["clang-format"] = {
+          prepend_args = function(_, ctx)
+            if vim.fs.root(ctx.dirname, { ".clang-format", "_clang-format" }) then
+              return {} -- o estilo do projeto manda
+            end
+            return { "--style={BasedOnStyle: LLVM, IndentWidth: 4}" }
+          end,
+        },
+      },
       format_on_save = function()
         if not vim.g.formatar_ao_salvar then
           return nil

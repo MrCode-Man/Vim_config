@@ -1,0 +1,124 @@
+PROJETO C / C++
+===============
+LSP: clangd (+ clang-tidy)    formatador: clang-format
+Config no nvim: lua/lsp/servers/cpp.lua e clangd/config.yaml
+
+ESTRUTURA
+---------
+meu_projeto/
+  CMakeLists.txt      receita de compilação (o que compilar e como)
+  src/main.cpp        código (.cpp / .c)
+  include/            headers (.h / .hpp)
+  build/              gerado pelo CMake (pode apagar; fora do git)
+  .clang-format       estilo do código (opcional)
+  .clangd             ajustes do LSP só deste projeto (opcional)
+  .gitignore          o que o git ignora
+
+INSTALAR (uma vez na máquina)
+-----------------------------
+sudo apt install build-essential cmake ninja-build gdb
+  build-essential   gcc, g++ e make (os compiladores)
+  cmake             gera os arquivos de build
+  ninja-build       compila rápido (alternativa ao make)
+  gdb               depurador (achar onde o programa quebra)
+
+CRIAR DO ZERO
+-------------
+mkdir -p meu_projeto/src meu_projeto/include
+cd meu_projeto
+git init
+
+1) CMakeLists.txt (C++):
+
+cmake_minimum_required(VERSION 3.20)
+project(meu_projeto LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+add_executable(meu_projeto src/main.cpp)
+target_include_directories(meu_projeto PRIVATE include)
+target_compile_options(meu_projeto PRIVATE -Wall -Wextra -Wpedantic)
+
+   Em C, troque as linhas correspondentes por:
+project(meu_projeto LANGUAGES C)
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+add_executable(meu_projeto src/main.c)
+
+   A linha mais importante para o editor é CMAKE_EXPORT_COMPILE_COMMANDS:
+   ela cria build/compile_commands.json, que diz ao clangd quais flags e
+   pastas de include cada arquivo usa. Sem isso aparecem erros falsos.
+
+2) src/main.cpp:
+
+#include <iostream>
+
+int main() {
+    std::cout << "oi\n";
+}
+
+3) .gitignore:
+
+build/
+.cache/
+
+   (.cache/ é o índice que o clangd cria)
+
+COMPILAR E RODAR
+----------------
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug     configura (gera build/)
+cmake --build build                                       compila
+./build/meu_projeto                                       roda
+
+Depois de configurar, abra o nvim na raiz do projeto. Se ele já estava
+aberto, <leader>lR reinicia o LSP.
+
+Debug   = com informação para o gdb, sem otimização (dia a dia)
+Release = otimizado: -DCMAKE_BUILD_TYPE=Release
+
+ATUALIZAR O PROJETO
+-------------------
+Criou um .cpp/.c novo    adicione em add_executable e rode cmake --build build
+                         (header não precisa entrar na lista)
+Mudou o CMakeLists.txt   cmake --build build (ele reconfigura sozinho)
+Build estranho/quebrado  rm -rf build   e configure de novo
+Usar uma biblioteca      sudo apt install lib<nome>-dev, e no CMakeLists:
+                           find_package(Nome REQUIRED)
+                           target_link_libraries(meu_projeto PRIVATE Nome::Nome)
+                         o nome exato está na documentação da biblioteca
+
+ARQUIVOS OPCIONAIS
+------------------
+.clang-format  (sem ele o nvim usa LLVM com 4 espaços)
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 100
+
+.clangd  para projeto C puro (faz o .h ser lido como C, não C++)
+CompileFlags:
+  Add: [-xc]
+Diagnostics:
+  ClangTidy:
+    Remove: [modernize-*, cppcoreguidelines-*]
+
+.clangd  para desligar um aviso só neste projeto
+Diagnostics:
+  ClangTidy:
+    Remove: [nome-do-check]
+
+SEM CMAKE
+---------
+Arquivo solto:     g++ -std=c++20 -Wall -Wextra -g a.cpp -o a && ./a
+                   (C: gcc -std=c17 -Wall -Wextra -g a.c -o a && ./a)
+Já usa Makefile:   sudo apt install bear
+                   bear -- make        gera o compile_commands.json
+                   Arquivo novo ou flag nova: make clean && bear -- make
+
+ACHAR BUGS
+----------
+gdb ./build/meu_projeto     run (roda), bt (onde quebrou), quit (sai)
+Sanitizers (pegam acesso inválido e vazamento de memória na hora):
+  cmake -S . -B build -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -g"
+  (em C: CMAKE_C_FLAGS)  Para tirar, apague build/ e configure de novo.

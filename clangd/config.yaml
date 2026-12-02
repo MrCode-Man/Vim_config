@@ -1,0 +1,49 @@
+# Config global do clangd (lida por causa do XDG_CONFIG_HOME em lua/lsp/servers/cpp.lua).
+# Um .clangd ou .clang-tidy dentro do projeto complementa/sobrescreve isto.
+Diagnostics:
+  UnusedIncludes: Strict    # #include sobrando
+  MissingIncludes: Strict   # usa algo sem incluir o header dono (<leader>i resolve)
+  ClangTidy:
+    Add:
+      - bugprone-*
+      - performance-*
+      - modernize-*
+      - readability-*
+      - concurrency-*
+      - portability-*
+      - misc-*
+      - cppcoreguidelines-*
+    # barulhentos ou duplicados
+    Remove:
+      - modernize-use-trailing-return-type
+      - readability-magic-numbers
+      - cppcoreguidelines-avoid-magic-numbers
+      - readability-identifier-length
+      - readability-function-cognitive-complexity
+      - readability-braces-around-statements
+      - readability-uppercase-literal-suffix
+      - bugprone-easily-swappable-parameters
+      - misc-non-private-member-variables-in-classes
+      - cppcoreguidelines-non-private-member-variables-in-classes
+      - misc-include-cleaner   # já coberto por Unused/MissingIncludes
+      - cppcoreguidelines-pro-bounds-avoid-unchecked-container-access   # reclama de todo v[i]
+
+InlayHints:
+  Enabled: true
+  ParameterNames: true
+  DeducedTypes: true
+  Designators: true
+  BlockEnd: true
+
+Hover:
+  ShowAKA: true             # mostra o tipo real por trás de typedef/using
+
+---
+# Em C, as sugestões voltadas a C++ só atrapalham
+If:
+  PathMatch: .*\.c
+Diagnostics:
+  ClangTidy:
+    Remove:
+      - modernize-*
+      - cppcoreguidelines-*

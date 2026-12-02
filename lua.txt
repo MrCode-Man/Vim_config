@@ -1,0 +1,67 @@
+PROJETO LUA (principalmente config e plugins do Neovim)
+=======================================================
+LSP: lua_ls    formatador: stylua
+Config no nvim: lua/lsp/servers/lua.lua (já entende a API do vim)
+
+ESTRUTURA DE UM PLUGIN
+----------------------
+meu_plugin.nvim/
+  lua/meu_plugin/init.lua    código, carregado com require("meu_plugin")
+  plugin/meu_plugin.lua      roda sozinho ao abrir o nvim (comandos) (opcional)
+  .stylua.toml               estilo do código
+  .luarc.json                ajustes do LSP (opcional)
+  README.md                  como usar
+
+CRIAR DO ZERO
+-------------
+mkdir -p meu_plugin.nvim/lua/meu_plugin
+cd meu_plugin.nvim
+git init
+
+1) lua/meu_plugin/init.lua:
+
+local M = {}
+
+function M.setup()
+  vim.notify("meu_plugin carregado")
+end
+
+return M
+
+2) .stylua.toml  (sem ele o stylua indenta com TAB)
+
+indent_type = "Spaces"
+indent_width = 2
+column_width = 120
+
+3) .luarc.json  (só se o LSP reclamar de bibliotecas; substitui ajustes do nvim)
+
+{
+  "runtime.version": "LuaJIT",
+  "diagnostics.globals": ["vim"]
+}
+
+TESTAR O PLUGIN
+---------------
+Crie um arquivo em lua/plugins/ na config do nvim:
+
+return {
+  { dir = "~/caminho/meu_plugin.nvim", config = function() require("meu_plugin").setup() end },
+}
+
+:luafile %      executa o arquivo aberto
+:messages       mostra erros e notificações
+:checkhealth    diagnóstico do nvim
+
+ATUALIZAR
+---------
+Mudou o código do plugin    feche e abra o nvim
+:Lazy update                atualiza os plugins (muda o lazy-lock.json)
+:Lazy restore               volta às versões do lazy-lock.json (se algo quebrar)
+Faça commit do lazy-lock.json para poder voltar.
+
+ATUALIZAR AS FERRAMENTAS DO NVIM (vale para todas as linguagens)
+----------------------------------------------------------------
+:Mason          lista LSPs e formatadores; U atualiza todos
+:TSUpdate       atualiza os parsers do Treesitter (cores e indentação)
+:checkhealth    confere se está tudo funcionando
