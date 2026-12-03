@@ -4,6 +4,7 @@ Diagnostics:
   UnusedIncludes: Strict    # #include sobrando
   MissingIncludes: Strict   # usa algo sem incluir o header dono (<leader>i resolve)
   ClangTidy:
+    FastCheckFilter: None    # roda também os checks lentos; se o editor pesar, troque por Strict
     Add:
       - bugprone-*
       - performance-*
@@ -34,9 +35,13 @@ InlayHints:
   DeducedTypes: true
   Designators: true
   BlockEnd: true
+  DefaultArguments: true    # mostra os argumentos padrão que você omitiu
 
 Hover:
   ShowAKA: true             # mostra o tipo real por trás de typedef/using
+
+Documentation:
+  CommentFormat: Doxygen    # entende @param, @return etc. no hover
 
 ---
 # Em C, as sugestões voltadas a C++ só atrapalham

@@ -76,6 +76,31 @@ return {
         }),
       })
 
+      -- C/C++: usa a relevância calculada pelo clangd (campo score) pra ordenar as
+      -- sugestões, em vez de só a semelhança do texto digitado
+      local compare = cmp.config.compare
+      local function score_do_clangd(a, b)
+        local sa, sb = a.completion_item.score, b.completion_item.score
+        if sa and sb and sa ~= sb then
+          return sa > sb
+        end
+      end
+      cmp.setup.filetype({ "c", "cpp" }, {
+        sorting = {
+          priority_weight = 2,
+          comparators = {
+            compare.offset,
+            compare.exact,
+            score_do_clangd,
+            compare.recently_used,
+            compare.kind,
+            compare.sort_text,
+            compare.length,
+            compare.order,
+          },
+        },
+      })
+
       cmp.setup.cmdline("/", { mapping = cmp.mapping.preset.cmdline(), sources = { { name = "buffer" } } })
       cmp.setup.cmdline(":", {
         mapping = cmp.mapping.preset.cmdline({

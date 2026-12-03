@@ -224,9 +224,10 @@ return {
       --   Python  -> basedpyright (tipos) + ruff (lint)
       --   Rust    -> rust_analyzer rodando clippy
       --   C/C++   -> clangd com clang-tidy embutido
+      --   CMake   -> neocmake
       --   Lua     -> lua_ls
       local servidores = {}
-      for _, linguagem in ipairs({ "python", "rust", "cpp", "lua" }) do
+      for _, linguagem in ipairs({ "python", "rust", "cpp", "cmake", "lua" }) do
         for nome, config in pairs(require("lsp.servers." .. linguagem)) do
           servidores[nome] = config
         end
