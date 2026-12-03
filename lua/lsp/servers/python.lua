@@ -46,7 +46,17 @@ return {
     init_options = {
       settings = {
         logLevel = "warn",
+        -- preview libera fixes que o ruff estável só descreve ("help: Replace with
+        -- `Path.open()`"). As regras novas de preview continuam desligadas, e os fixes
+        -- de PTH ficam como "unsafe": aparecem no <leader>la, mas não rodam ao salvar.
+        configuration = {
+          lint = {
+            ["explicit-preview-rules"] = true,
+            ["extend-unsafe-fixes"] = { "PTH" },
+          },
+        },
         lint = {
+          preview = true,
           -- E/F = padrao; o resto pega bugs reais e modernizacao de codigo
           select = { "E", "F", "I", "B", "UP", "SIM", "C4", "PERF", "RUF", "PL", "N", "PTH", "ASYNC" },
           -- pylint: numero magico, funcao com muito argumento/ramo/linha (barulhento, principalmente com pandas)

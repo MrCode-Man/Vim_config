@@ -41,6 +41,28 @@ return {
         })
       end
 
+      -- Alguns servidores (principalmente o rust-analyzer) só oferecem o "replace with..."
+      -- se o cursor estiver em cima do trecho com erro. Fora dele, pede as ações
+      -- cobrindo todos os erros/avisos da linha.
+      local function acao_rapida()
+        local linha, coluna = unpack(vim.api.nvim_win_get_cursor(0))
+        local inicio, fim
+        local function antes(a, b) return a[1] < b[1] or (a[1] == b[1] and a[2] < b[2]) end
+
+        for _, d in ipairs(vim.diagnostic.get(0, { lnum = linha - 1 })) do
+          local de = { d.lnum + 1, d.col }
+          local ate = { (d.end_lnum or d.lnum) + 1, math.max((d.end_col or d.col + 1) - 1, 0) }
+          -- cursor já está num erro: comportamento normal
+          if not antes({ linha, coluna }, de) and not antes(ate, { linha, coluna }) then
+            return vim.lsp.buf.code_action()
+          end
+          if not inicio or antes(de, inicio) then inicio = de end
+          if not fim or antes(fim, ate) then fim = ate end
+        end
+
+        vim.lsp.buf.code_action(inicio and { range = { start = inicio, ["end"] = fim } } or nil)
+      end
+
       vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(args)
           local client = vim.lsp.get_client_by_id(args.data.client_id)
@@ -61,7 +83,7 @@ return {
             vim.keymap.set("n", "<leader>l" .. sufixo, acao, { buffer = args.buf, desc = "LSP: " .. descricao })
           end
 
-          map("a", vim.lsp.buf.code_action,     "ação rápida / quick fix")
+          map("a", acao_rapida,                 "ação rápida / quick fix")
 
           -- "Importar" estilo JetBrains (<leader>i): pede ao servidor só as ações de
           -- import (rust-analyzer: `use`, basedpyright: import, clangd: #include) e
