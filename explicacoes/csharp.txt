@@ -3,8 +3,153 @@ PROJETO C#
 LSP: Roslyn (roslyn_ls, instalado pelo Mason)    formatador: o próprio Roslyn
 Config no nvim: lua/lsp/servers/csharp.lua
 
-O BÁSICO: SOLUÇÃO, PROJETO E NAMESPACE
---------------------------------------
+LSP é o programa que lê seu código e avisa dos erros, completa nomes e formata.
+
+Ordem de leitura se você nunca viu C#:
+INSTALAR -> PRIMEIRO PROGRAMA -> A LINGUAGEM -> ERROS COMUNS. O resto é consulta.
+
+
+INSTALAR (uma vez na máquina, dentro do WSL)
+--------------------------------------------
+Confira antes: "dotnet --version". Se aparecer um número, já está instalado.
+
+SDK do .NET em ~/.dotnet (sem sudo):
+curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0
+
+No ~/.bashrc:
+export DOTNET_ROOT="$HOME/.dotnet"
+export PATH="$PATH:$HOME/.dotnet:$HOME/.dotnet/tools"
+
+Atualizar o SDK: rodar o comando do curl de novo.
+
+
+PRIMEIRO PROGRAMA (copie linha por linha)
+-----------------------------------------
+dotnet new console -o Ola      cria a pasta Ola com um programa pronto
+cd Ola
+nvim Program.cs                abre o código
+dotnet run                     compila e roda (fora do nvim, ou em :cmd)
+
+Na primeira abertura o nvim demora um pouco: espere o aviso
+"Roslyn project initialization complete". Antes disso não há erros nem
+autocompletar.
+
+Um .cs solto, sem um .csproj do lado ou acima, NÃO liga o LSP.
+
+
+A LINGUAGEM, O MÍNIMO
+---------------------
+Cole no Program.cs e rode:
+
+    Console.Write("Seu nome: ");
+    string nome = Console.ReadLine() ?? "";
+
+    int idade = 20;
+    double altura = 1.75;
+    bool maior = idade >= 18;
+    var notas = new List<int> { 7, 9, 10 };   // var: o tipo é descoberto sozinho
+
+    if (maior)
+    {
+        Console.WriteLine($"Oi, {nome}. Altura: {altura}");
+    }
+    else
+    {
+        Console.WriteLine("Menor de idade");
+    }
+
+    foreach (int nota in notas)
+    {
+        Console.WriteLine(nota);
+    }
+
+    for (int i = 0; i < 3; i++)
+    {
+        Console.WriteLine(Dobro(i));
+    }
+
+    var pessoa = new Pessoa(nome, idade);
+    pessoa.Apresentar();
+
+    // função
+    static int Dobro(int x)
+    {
+        return x * 2;
+    }
+
+    // classe: o molde. "new Pessoa(...)" cria um objeto a partir dele.
+    // As classes vêm DEPOIS do código solto (ou em outro arquivo).
+    class Pessoa(string nome, int idade)
+    {
+        public void Apresentar()
+        {
+            Console.WriteLine($"{nome} tem {idade} anos");
+        }
+    }
+
+Regras que pegam quem está começando:
+  ;           fecha cada instrução (não vai depois do } de if, for ou classe)
+  { }         delimitam o bloco. A indentação é só visual, não muda o programa
+  Maiúsculas  importam: Console e console são coisas diferentes
+  "texto"     aspas duplas é string; 'a' aspas simples é UM caractere
+  $"{x}"      o $ permite colocar variáveis dentro do texto
+  tipos       int (inteiro), double (decimal), bool (true/false), string (texto)
+  public      pode ser usado de fora da classe; private (o padrão), só dentro
+  static      pertence à classe, não precisa de "new"
+  null        "sem valor". string? aceita null; string não deveria
+  ??          "se for null, use isto"
+  //          comentário
+
+Só UM arquivo do projeto pode ter código solto como o de cima. É o ponto de
+partida. Nos outros arquivos, tudo fica dentro de classes.
+
+
+DIGITAR NO NVIM
+---------------
+O } e o ) aparecem sozinhos quando você abre. Digite o { , aperte Enter e
+escreva dentro. Para sair do bloco, use as setas ou Esc e j; não digite
+outro } na linha de baixo, senão fica sobrando um.
+
+A indentação é automática. Ao salvar (:w) o arquivo é formatado no estilo C#,
+com { em linha própria.
+
+Arrumar a indentação de um arquivo bagunçado:  gg=G   ou  <leader>lf
+
+Atalhos que mais ajudam (<leader> = espaço):
+  K            o que é isto? (documentação e tipo)
+  gd           ir para onde foi criado
+  ]d  [d       próximo erro / erro anterior
+  <leader>ld   ver o erro da linha
+  <leader>la   consertar (quick fix)
+  <leader>i    colocar o "using" que está faltando
+  <leader>lr   renomear
+  Tab / Enter  escolher e aceitar uma sugestão
+A lista completa está em ATALHOS.txt.
+
+
+ERROS COMUNS
+------------
+O código CSxxxx é erro ou aviso do compilador. CAxxxx e IDExxxx são
+sugestões de qualidade e estilo: o programa roda mesmo com elas.
+
+CS1002  ; expected            faltou o ;
+CS1513  } expected            faltou fechar um bloco
+CS1022  fim do arquivo        sobrou um }
+CS0103  name does not exist   nome errado (veja maiúsculas) ou não declarado
+CS0246  type not found        faltou "using" (<leader>i), pacote ou referência
+CS0029  cannot convert        tipo errado, ex.: texto em um int
+                              (para converter: int.Parse("10"))
+CS0165  unassigned variable   usou a variável antes de dar um valor
+CS0161  not all paths return  um caminho da função não tem return
+CS8600  CS8602  null          aviso: o valor pode ser null. Teste com if ou use ??
+CS0168  CS0219  never used    variável criada e não usada
+CA1852  can be sealed         sugestão, pode ignorar enquanto aprende
+
+Vários erros de uma vez? Conserte o PRIMEIRO; os outros costumam sumir.
+
+
+SOLUÇÃO, PROJETO E NAMESPACE
+----------------------------
 Projeto    uma pasta com um .csproj. Vira UM programa ou UMA biblioteca.
            O .csproj é a receita (versão do .NET, pacotes, referências), como o
            Cargo.toml do Rust. Os .cs da pasta e das subpastas entram sozinhos.
@@ -25,19 +170,9 @@ MeuProjeto/
     Lib.csproj
     Pessoa.cs
 
-INSTALAR (uma vez na máquina, dentro do WSL)
---------------------------------------------
-SDK do .NET em ~/.dotnet (sem sudo):
-curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0
 
-No ~/.bashrc:
-export DOTNET_ROOT="$HOME/.dotnet"
-export PATH="$PATH:$HOME/.dotnet:$HOME/.dotnet/tools"
-
-Atualizar o SDK: rodar o comando do curl de novo.
-
-CRIAR DO ZERO
--------------
+CRIAR UM PROJETO MAIOR (com solução)
+------------------------------------
 dotnet new sln -n MeuProjeto -o MeuProjeto
 cd MeuProjeto
 dotnet new console -o App
@@ -47,8 +182,6 @@ dotnet new editorconfig      (opcional: estilo do código e severidade dos aviso
 git init
 nvim App/Program.cs
 
-O LSP só liga se houver um .sln/.slnx ou .csproj. Na primeira abertura ele
-demora um pouco: espere o aviso "Roslyn project initialization complete".
 
 ADICIONAR UMA BIBLIOTECA (dentro da pasta da solução)
 -----------------------------------------------------
@@ -60,6 +193,7 @@ Depois reabra o nvim. Abra o nvim na pasta da solução.
 Sempre adicione o projeto na solução: é ela que faz o LSP enxergar tudo junto
 (erros, find usages e rename entre projetos).
 
+
 RENOMEAR E MOVER
 ----------------
 <leader>lr em classe, método, variável ou namespace muda a solução inteira,
@@ -69,15 +203,27 @@ O que NÃO muda sozinho:
 - renomear ou mover o arquivo no Neo-tree não muda a classe nem o namespace.
   O código continua compilando; se quiser mudar, use <leader>lr.
 
+
 DIA A DIA
 ---------
+Com solução (na pasta dela):
 dotnet run --project App     compilar e rodar
 dotnet build                 compilar
-dotnet test                  rodar os testes
+dotnet test                  rodar os testes (se houver projeto de teste)
 dotnet add App package Nome  adicionar pacote (depois use <leader>lR no nvim)
+
 
 LINT
 ----
 As regras recomendadas do .NET (CAxxxx) já vêm ligadas no editor. Para valerem
 também no dotnet build, coloque no .csproj, dentro de <PropertyGroup>:
 <AnalysisLevel>latest-recommended</AnalysisLevel>
+
+
+SE ALGO ESTIVER ESTRANHO
+------------------------
+Sem erros nem autocompletar   há um .csproj? esperou o aviso do Roslyn?
+                              :checkhealth vim.lsp mostra se ele está ligado
+Erro que não faz sentido      <leader>lR (reinicia) e rode dotnet build:
+                              o que o build disser é o que vale
+Indentação errada             :set indentexpr?  deve mostrar GetCSIndent

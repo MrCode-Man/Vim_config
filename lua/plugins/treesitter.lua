@@ -18,7 +18,13 @@ return {
         group = vim.api.nvim_create_augroup("TreesitterStart", { clear = true }),
         callback = function(args)
           -- pcall: nao quebra em filetype sem parser
-          if pcall(vim.treesitter.start, args.buf) then
+          if not pcall(vim.treesitter.start, args.buf) then
+            return
+          end
+          -- So troca a indentacao se a linguagem tiver regras (indents.scm). C# nao
+          -- tem: sem esta checagem toda linha nova vai pra coluna 0.
+          local lang = vim.treesitter.language.get_lang(vim.bo[args.buf].filetype)
+          if lang and vim.treesitter.query.get(lang, "indents") then
             vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
           end
         end,
