@@ -18,6 +18,13 @@ local function cores_semanticas()
     ["@lsp.type.macro"]          = { fg = "#cba6f7" },
     ["@lsp.type.method"]         = { fg = "#89b4fa" },
     ["@lsp.type.function"]       = { fg = "#89b4fa" },
+    -- tipos que só o Roslyn (C#) manda
+    ["@lsp.type.field"]          = { fg = "#b4befe" },
+    ["@lsp.type.constant"]       = { fg = "#fab387", bold = true },
+    ["@lsp.type.extensionMethod"] = { fg = "#89b4fa", italic = true },
+    ["@lsp.type.recordClass"]    = { fg = "#f9e2af" },
+    ["@lsp.type.recordStruct"]   = { fg = "#f9e2af" },
+    ["@lsp.type.delegate"]       = { fg = "#f9e2af" },
     ["@lsp.typemod.variable.readonly"]        = { fg = "#fab387", bold = true },
     ["@lsp.typemod.variable.constant"]        = { fg = "#fab387", bold = true },
     ["@lsp.typemod.variable.mutable"]         = { underline = true },

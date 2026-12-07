@@ -32,6 +32,7 @@ return {
         lua = { "stylua" },
         python = { "ruff_organize_imports", "ruff_format" },
         rust = { "rustfmt", lsp_format = "fallback" },
+        cs = { lsp_format = "prefer" }, -- Roslyn: segue o .editorconfig e ordena os `using`
         c = { "clang-format" },
         cpp = { "clang-format" },
         ["_"] = { "trim_whitespace" },

@@ -86,7 +86,8 @@ return {
           map("a", acao_rapida,                 "ação rápida / quick fix")
 
           -- "Importar" estilo JetBrains (<leader>i): pede ao servidor só as ações de
-          -- import (rust-analyzer: `use`, basedpyright: import, clangd: #include) e
+          -- import (rust-analyzer: `use`, basedpyright: import, clangd: #include,
+          -- Roslyn: `using`) e
           -- aplica direto se só houver uma; se houver várias, abre a lista pra escolher.
           vim.keymap.set("n", "<leader>i", function()
             vim.lsp.buf.code_action({
@@ -97,6 +98,7 @@ return {
                   or titulo:find("include", 1, true)
                   or titulo:find("qualify", 1, true)
                   or titulo:find("^use ")
+                  or titulo:find("^using ")
               end,
             })
           end, { buffer = args.buf, desc = "LSP: importar o que está faltando" })
@@ -246,10 +248,11 @@ return {
       --   Python  -> basedpyright (tipos) + ruff (lint)
       --   Rust    -> rust_analyzer rodando clippy
       --   C/C++   -> clangd com clang-tidy embutido
+      --   C#      -> roslyn_ls com os analisadores do .NET
       --   CMake   -> neocmake
       --   Lua     -> lua_ls
       local servidores = {}
-      for _, linguagem in ipairs({ "python", "rust", "cpp", "cmake", "lua" }) do
+      for _, linguagem in ipairs({ "python", "rust", "cpp", "csharp", "cmake", "lua" }) do
         for nome, config in pairs(require("lsp.servers." .. linguagem)) do
           servidores[nome] = config
         end

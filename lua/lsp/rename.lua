@@ -353,6 +353,10 @@ function M.setup()
 
       vim.notify(string.format("Renomeado: %d ocorrência(s) em %d arquivo(s), tudo salvo", total, arquivos))
 
+      -- O nome novo vem do que você digitou: alguns servidores (Roslyn) mandam em
+      -- newText só o trecho que mudou ("Dobro" -> "Triplo" chega como "Tripl").
+      novo = vim.fn.histget("cmd", -1):match("^IncRename%s+(%S+)") or novo
+
       if nome_antigo and novo and nome_antigo ~= novo then
         procurar_sobras(nome_antigo, novo)
       end

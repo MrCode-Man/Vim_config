@@ -7,7 +7,7 @@ return {
     build = ":TSUpdate",
     config = function()
       local parsers = {
-        "python", "rust", "c", "cpp", "lua", "vim", "vimdoc", "query",
+        "python", "rust", "c", "cpp", "c_sharp", "lua", "vim", "vimdoc", "query",
         "markdown", "markdown_inline", "bash", "json", "toml", "yaml",
         "cmake", "make",
       }
