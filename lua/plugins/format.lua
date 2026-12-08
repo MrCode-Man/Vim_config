@@ -48,8 +48,15 @@ return {
           end,
         },
       },
-      format_on_save = function()
+      format_on_save = function(bufnr)
         if not vim.g.formatar_ao_salvar then
+          return nil
+        end
+        -- com marcadores de conflito no arquivo, formatar só bagunçaria
+        local conflito = vim.api.nvim_buf_call(bufnr, function()
+          return vim.fn.search([[^\(<<<<<<<\|>>>>>>>\) ]], "nw") > 0
+        end)
+        if conflito then
           return nil
         end
         return { timeout_ms = 1000, lsp_format = "fallback" }

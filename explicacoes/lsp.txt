@@ -1,0 +1,54 @@
+LSP (inteligência de código)
+============================
+Config no nvim: lua/plugins/lsp.lua, lua/lsp/
+<leader> = espaço
+Os atalhos só existem em arquivos com um servidor LSP ativo (exceto formatar).
+
+ENTENDER E NAVEGAR
+------------------
+K               documentação / tipo do que está sob o cursor
+gd              ir para a definição (salta direto se for uma só)
+<C-o>           voltar para onde você estava
+<leader>lu      onde é usado (find usages)
+<leader>li      ir para a implementação
+<leader>lt      ir para a definição do tipo
+<leader>ls      símbolos do arquivo
+<leader>lS      buscar símbolo no projeto
+<leader>lc      quem chama essa função
+<leader>lC      o que essa função chama
+<leader>lT      hierarquia: subtipos
+<leader>lH      hierarquia: supertipos
+<leader>lo      alternar entre source e header (só C/C++)
+
+ERROS E CONSERTOS
+-----------------
+[d / ]d         erro anterior / próximo
+<leader>ld      mostrar o erro/aviso da linha
+<leader>lp      painel de problemas do projeto (Trouble)
+<leader>la      ação rápida / quick fix
+<leader>i       importar o que está faltando (cursor no erro; aplica direto ou lista)
+<leader>lx      ligar/desligar o aviso enquanto digita (modo "chato", começa ligado)
+
+MUDAR CÓDIGO
+------------
+<leader>lr      renomear, vendo o resultado enquanto digita. Salva os arquivos alterados.
+                Depois oferece trocar o que sobrou em comentários/strings/docs
+                (calcular_total, calcularTotal... viram as variações do nome novo).
+                Ocorrência em código de outro símbolo nunca é tocada.
+<leader>lf      formatar agora (normal e visual; funciona sem LSP)
+<leader>lF      ligar/desligar o formatar ao salvar (começa ligado)
+
+OUTROS
+------
+<leader>lh      ligar/desligar o hover automático (doc ao parar o cursor)
+<leader>ln      executar code lens da linha (se o servidor suportar)
+<leader>lR      reiniciar os servidores (quando ele "esquece" um módulo novo)
+
+PADRÕES DO NVIM 0.12 (não customizados)
+---------------------------------------
+grn             renomear (sem a troca em comentários; prefira <leader>lr)
+gra             code action
+grr             referências
+gri             implementação
+grt             definição do tipo
+gO              símbolos do arquivo

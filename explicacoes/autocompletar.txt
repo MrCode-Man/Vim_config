@@ -1,0 +1,19 @@
+AUTOCOMPLETAR (nvim-cmp)
+========================
+Config no nvim: lua/plugins/cmp.lua
+
+NO MODO INSERT
+--------------
+<C-j> / <C-k>   próximo / anterior item
+<Tab> / <S-Tab> próximo / anterior item (ou pula entre os campos de um snippet)
+<C-n> / <C-p>   próximo / anterior item (aqui o Harpoon não interfere)
+<CR>            aceitar (só se você selecionou um item; senão quebra a linha)
+<C-y>           aceitar o item selecionado
+<C-Space>       abrir o menu
+<C-e>           fechar o menu
+<C-b> / <C-f>   rolar a documentação do item para cima / baixo
+
+NA LINHA DE COMANDO ( : )
+-------------------------
+<Tab> / <S-Tab> próximo / anterior item
+<CR>            aceitar o item

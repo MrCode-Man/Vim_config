@@ -1,0 +1,26 @@
+COMENTÁRIOS COLORIDOS
+=====================
+Config no nvim: lua/core/comentarios.lua (cores e palavras na tabela do topo)
+
+A linha inteira ganha fundo colorido (como o cursorline) e o texto do
+marcador até o fim da linha fica na cor. Só vale se a palavra vier depois
+de um marcador de comentário (# // -- /* * ")
+
+azul      TODO       falta fazer, mas NÃO está quebrado (melhoria, caso não tratado)
+amarelo   NOTE       explicação, não é tarefa (o porquê de algo não óbvio)
+vermelho  FIXME      está ERRADO/quebrado e precisa de conserto
+vermelho  BUG        bug conhecido (falha em tal situação), ainda sem correção
+laranja   HACK       gambiarra: funciona, mas é feia ou frágil
+laranja   XXX        olhar aqui, algo suspeito/perigoso (parecido com HACK/FIXME)
+laranja   WARN       alerta a quem for mexer: mudar aqui quebra outra coisa,
+laranja   WARNING    ou a ordem importa
+roxo      PERF       ponto lento / que dá pra otimizar
+roxo      OPTIMIZE   (igual a PERF)
+verde     SAFETY     Rust: fica acima de um bloco `unsafe` e explica POR QUE é seguro
+
+Diferenças que confundem:
+  TODO vs FIXME   TODO = o que falta; FIXME = o que está errado
+  FIXME vs BUG    FIXME = precisa de conserto; BUG = sei que falha em tal caso
+  NOTE vs WARN    NOTE informa; WARN previne erro de quem for alterar
+Dica: escreva junto o que fazer ou por quê; "# TODO" sozinho não ajuda.
+

@@ -1,0 +1,47 @@
+GERAL, JANELAS E EDIÇÃO
+=======================
+Config no nvim: lua/core/keymaps.lua, lua/core/comandos.lua, lua/core/options.lua
+<leader> = espaço
+
+ESQUECI UM ATALHO
+-----------------
+Aperte <leader> e espere: aparece um menu com o que pode vir depois.
+<leader>?       mostrar os atalhos do buffer atual (which-key)
+<F1>            desativado de propósito (não abre a ajuda)
+
+JANELAS
+-------
+<C-h>           focar na janela da esquerda
+<C-j>           focar na janela de baixo
+<C-k>           focar na janela de cima
+<C-l>           focar na janela da direita
+<leader>sh      dividir a tela para a esquerda
+<leader>sj      dividir a tela para baixo
+<leader>sk      dividir a tela para cima
+<leader>sl      dividir a tela para a direita
+:q              fechar a janela atual
+:only           fechar todas as outras
+
+MOVER LINHAS
+------------
+<A-j>           mover a linha (ou seleção) para baixo
+<A-k>           mover a linha (ou seleção) para cima
+<A-Down>        igual ao <A-j>
+<A-Up>          igual ao <A-k>
+Funcionam em normal, insert e visual; reindentam sozinhos.
+(<A-...> = segurar Alt)
+
+ATALHOS DE COMANDO
+------------------
+Digite a palavra inteira depois do : e ela se transforma.
+:cmd            vira :terminal
+:reno           vira :%s/   (substituir no arquivo todo)
+                exemplo: :%s/antigo/novo/g    (com gc no fim, confirma uma a uma)
+
+No terminal: i para digitar, <C-\><C-n> para voltar ao modo normal.
+
+BOM SABER
+---------
+O mouse é desativado de propósito.
+Copiar e colar usam a área de transferência do sistema (y e p).
+O desfazer (u) continua valendo depois de fechar e reabrir o arquivo.

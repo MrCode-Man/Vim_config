@@ -1,0 +1,22 @@
+NEO-TREE (árvore de arquivos)
+=============================
+Config no nvim: lua/plugins/neotree.lua
+
+\               abrir/fechar a árvore
+
+DENTRO DA ÁRVORE (padrões do plugin; ? mostra todos)
+----------------------------------------------------
+Enter           abrir o arquivo ou a pasta
+s / S           abrir em divisão lado a lado / em cima e embaixo
+a               criar arquivo (termine o nome com / para criar pasta)
+r               renomear
+d               apagar (pede confirmação)
+y / x / p       copiar / recortar / colar
+m               mover
+H               mostrar/esconder arquivos ocultos
+R               atualizar a árvore
+q               fechar
+
+Os arquivos ocultos aparecem, e a árvore acompanha o arquivo que você está editando.
+Com um servidor LSP ativo, renomear ou mover um arquivo aqui atualiza os imports
+(se o servidor suportar).

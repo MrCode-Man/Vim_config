@@ -1,0 +1,23 @@
+CÓDIGO POR ESTRUTURA (Treesitter)
+=================================
+Config no nvim: lua/plugins/treesitter.lua
+
+PULAR
+-----
+]f / [f         próxima / anterior função
+]k / [k         próxima / anterior classe
+(]c e [c são do Git, ver git.txt)
+
+SELECIONAR / EDITAR
+-------------------
+af / if         função inteira / só o corpo
+ac / ic         classe inteira / só o corpo
+aa / ia         parâmetro inteiro / só o conteúdo
+
+Não funcionam sozinhos: vêm depois de uma ação (d apaga, c troca, y copia, v seleciona).
+  daf           apagar a função inteira
+  cif           reescrever o corpo da função
+  yac           copiar a classe
+  daa           apagar um parâmetro
+
+No topo da tela fica fixa a função/classe em que você está.

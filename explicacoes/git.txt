@@ -1,0 +1,43 @@
+GIT  <leader>g  (lua/plugins/git.lua)
+=====================================
+<leader> = espaço
+
+<leader>gp      pré-visualizar o bloco alterado
+<leader>gs      stage do bloco (alterna)
+<leader>gr      descartar a alteração do bloco
+<leader>gS      stage do arquivo inteiro
+<leader>gR      descartar o arquivo inteiro
+<leader>gD      diff do arquivo com o índice
+<leader>gb      quem alterou a linha (blame)
+<leader>gl      alternar blame inline
+<leader>gd      abrir Diffview (diff / conflitos)
+<leader>gq      fechar Diffview
+<leader>gh      histórico do arquivo atual (no visual: das linhas selecionadas)
+<leader>gH      histórico do projeto
+<leader>gg      painel do Neogit (dentro dele, ? mostra tudo)
+<leader>gv      ver / trocar branches
+<leader>gc      ver commits (Enter faz checkout do commit)
+<leader>gz      ver stashes (Enter aplica)
+  No visual, <leader>gs e <leader>gr valem só para as linhas selecionadas.
+]c / [c         próxima / anterior alteração Git (em modo diff, vale o padrão do vim)
+
+  Só dentro do Diffview (resolver conflitos):
+  <leader>go    escolher nossa versão (ours)
+  <leader>gt    escolher a versão recebida (theirs)
+  <leader>ga    manter todas as versões
+  <leader>gB    voltar ao original (base)
+  <leader>gn    apagar o trecho em conflito
+  <leader>gO    ours no arquivo todo
+  <leader>gT    theirs no arquivo todo
+  ]x / [x       próximo / anterior conflito
+  <Tab>         próximo arquivo
+
+  COMO RESOLVER UM MERGE
+  1. <leader>gg e depois m para fazer o merge (ou git merge no terminal)
+  2. <leader>gd abre os conflitos: ours | theirs em cima, resultado embaixo
+  3. no resultado: ]x até o conflito, escolha a versão, salve com :w
+  4. no painel de arquivos, - faz o stage do arquivo resolvido
+  5. <leader>gq fecha; <leader>gg, depois c c para o commit do merge
+  Desistir do merge: git merge --abort
+  Atenção: durante um REBASE, ours é a branch de destino e theirs é o SEU commit.
+  Com marcadores de conflito no arquivo, o formatar ao salvar não roda.

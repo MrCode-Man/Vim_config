@@ -26,6 +26,9 @@ vim.opt.splitright = true      -- Abre novas janelas verticais para a direita
 vim.opt.cmdheight = 0
 vim.o.winborder = "rounded"    -- Borda arredondada em todas as janelas flutuantes (hover, diagnostics...)
 
+-- Diffs: o algoritmo histogram alinha melhor blocos movidos/reescritos
+vim.opt.diffopt:append("algorithm:histogram")
+
 -- Busca Eficiente
 vim.opt.ignorecase = true      -- Ignora maiúsculas/minúsculas na busca...
 vim.opt.smartcase = true       -- ...a menos que você digite uma letra maiúscula explicitamente

@@ -1,0 +1,30 @@
+HARPOON (arquivos favoritos)
+============================
+Config no nvim: lua/plugins/harpoon.lua
+<leader> = espaço
+
+Para que serve: marque os poucos arquivos em que você está trabalhando e pule
+entre eles com uma tecla, sem procurar de novo. A lista é separada por projeto.
+
+<leader>a       marcar o arquivo atual
+<leader>A       desmarcar o arquivo atual
+<leader>e       abrir/fechar a lista
+<leader>1..5    ir direto para o arquivo 1 a 5
+<C-p>           próximo arquivo da lista   (modo NORMAL; funciona em qualquer terminal)
+<C-n>           arquivo anterior da lista  (idem)
+<C-Tab>         próximo arquivo            (só em terminais que enviam Ctrl+Tab)
+<C-S-Tab>       arquivo anterior           (idem)
+
+Atenção: aqui <C-p> vai para o PRÓXIMO e <C-n> para o ANTERIOR.
+
+DENTRO DA LISTA
+---------------
+Enter           abrir
+dd              remover a linha
+dd e depois p   mudar a ordem (a ordem define o número 1..5)
+q               fechar (as mudanças são salvas)
+
+EXEMPLO
+-------
+Abra main.py e aperte <leader>a. Abra test_main.py e aperte <leader>a.
+Agora <leader>1 vai para o main.py e <leader>2 para o teste.

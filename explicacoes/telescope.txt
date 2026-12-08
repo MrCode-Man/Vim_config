@@ -1,0 +1,19 @@
+TELESCOPE (busca)
+=================
+Config no nvim: lua/plugins/telescope.lua
+<leader> = espaço
+
+<leader>tf      buscar arquivos pelo nome
+<leader>tg      buscar texto dentro dos arquivos (grep; precisa do ripgrep)
+<leader>tb      listar os arquivos abertos (buffers)
+
+DENTRO DA JANELA DE BUSCA (padrões do plugin)
+---------------------------------------------
+<C-n> / <C-p>   próximo / anterior resultado (ou as setas)
+Enter           abrir
+<C-v> / <C-x>   abrir em divisão lado a lado / em cima e embaixo
+<C-u> / <C-d>   rolar a pré-visualização
+<C-c>           fechar (ou Esc duas vezes)
+
+A busca parte da pasta onde o nvim foi aberto.
+O Telescope também é usado pelo LSP (lsp.txt) e pelo Git (git.txt).

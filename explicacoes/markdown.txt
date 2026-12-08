@@ -1,0 +1,10 @@
+MARKDOWN
+========
+Config no nvim: lua/plugins/markdown.lua
+<leader> = espaço. Só em arquivos .md.
+
+<leader>mv      visualização: renderiza títulos, listas, tabelas e código
+<leader>me      edição: mostra o texto cru (só no arquivo atual)
+
+Ao entrar no insert o texto cru aparece sozinho; ao sair, volta a renderizar.
+A renderização é só visual: o conteúdo do arquivo não muda.

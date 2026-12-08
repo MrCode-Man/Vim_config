@@ -124,7 +124,7 @@ Atalhos que mais ajudam (<leader> = espaço):
   <leader>i    colocar o "using" que está faltando
   <leader>lr   renomear
   Tab / Enter  escolher e aceitar uma sugestão
-A lista completa está em ATALHOS.txt.
+A lista completa está em lsp.txt e autocompletar.txt.
 
 
 ERROS COMUNS
