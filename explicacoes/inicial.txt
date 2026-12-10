@@ -1,0 +1,210 @@
+INSTALAÇÃO INICIAL: o que baixar ANTES de abrir o nvim pela primeira vez
+=========================================================================
+
+Esta config baixa sozinha (na primeira abertura): os plugins (lazy.nvim), os
+parsers do treesitter e os LSPs/formatadores (mason). Para isso funcionar, a
+máquina precisa ter as FERRAMENTAS-BASE abaixo. Sem elas, você vê erros na
+primeira abertura.
+
+Ordem sugerida: 1) Neovim  2) git + compilador + utilitários  3) ripgrep
+4) Nerd Font  5) toolchains das linguagens que for usar  6) clonar a config.
+
+
+--------------------------------------------------------------------------
+0. RESUMO RÁPIDO
+--------------------------------------------------------------------------
+
+Obrigatório
+  Neovim >= 0.12 (a config usa vim.lsp.config/enable, vim.lsp.codelens,
+                  vim.lsp.on_type_formatting; sua versão atual é a 0.13)
+  git                       lazy.nvim e os plugins vêm do GitHub
+  compilador C (gcc/clang)  treesitter compila os parsers
+  make                      alguns builds
+  curl, tar, gzip, unzip    mason baixa e extrai os servidores
+  ripgrep (rg)              telescope (live grep) e rename de sobras
+  Nerd Font no terminal     senão os ícones viram quadradinhos
+  Node.js + npm             vários pacotes do mason usam npm
+  Python 3 + pip + venv     basedpyright e ruff são instalados via pip
+
+Por linguagem (só se for programar nela)
+  C/C++    gcc/g++ (o clangd consulta /usr/bin/*gcc*), cmake, make
+  Rust     rustup (traz cargo, rustfmt, clippy, rust-analyzer)
+  C#       SDK do .NET (guia detalhado em csharp.txt)
+  Python   python3, pip, venv
+  Lua      nada além do mason (lua_ls e stylua vêm sozinhos)
+
+Instalado sozinho pelo mason (NÃO precisa baixar na mão):
+  basedpyright, ruff, rust-analyzer, clangd, roslyn, neocmakelsp,
+  lua-language-server, stylua, clang-format
+
+
+--------------------------------------------------------------------------
+1. LINUX (terminal novo, Debian/Ubuntu como exemplo)
+--------------------------------------------------------------------------
+
+1.1 Pacotes base
+  sudo apt update
+  sudo apt install -y git curl wget unzip tar gzip xz-utils build-essential \
+       cmake ripgrep fd-find python3 python3-pip python3-venv nodejs npm \
+       xclip
+
+  build-essential = gcc, g++, make (compilador do treesitter e do clangd)
+  xclip           = clipboard (a config usa clipboard=unnamedplus).
+                    Em Wayland use wl-clipboard no lugar: sudo apt install wl-clipboard
+                    No WSL não precisa (o nvim usa o clipboard do Windows).
+  fd-find         opcional (telescope fica mais rápido em find_files).
+
+  Fedora:  sudo dnf install git curl unzip tar gzip gcc gcc-c++ make cmake \
+                ripgrep fd-find python3 python3-pip nodejs npm xclip
+  Arch:    sudo pacman -S git curl unzip tar gzip base-devel cmake ripgrep fd \
+                python python-pip nodejs npm xclip
+
+1.2 Neovim (a versão do apt costuma ser antiga demais; use o release oficial)
+  curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
+  sudo rm -rf /opt/nvim-linux-x86_64
+  sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
+  echo 'export PATH="$PATH:/opt/nvim-linux-x86_64/bin"' >> ~/.bashrc
+  source ~/.bashrc
+  nvim --version        (precisa mostrar 0.12 ou maior)
+
+  Em ARM (Raspberry, Mac Linux VM): troque x86_64 por arm64.
+  Alternativa: snap/flatpak/brew também servem, desde que a versão seja nova.
+
+1.3 Nerd Font
+  Baixe uma em https://www.nerdfonts.com/font-downloads (ex.: JetBrainsMono
+  Nerd Font) e instale:
+    mkdir -p ~/.local/share/fonts
+    unzip JetBrainsMono.zip -d ~/.local/share/fonts
+    fc-cache -fv
+  Depois selecione a fonte nas configurações do seu emulador de terminal.
+  (No WSL a fonte é a do Windows Terminal, instale-a no Windows. Ver seção 2.)
+
+1.4 Rust (só se for usar Rust)
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+  source ~/.cargo/env
+  rustup component add rustfmt clippy rust-analyzer
+
+1.5 .NET SDK (só se for usar C#)
+  curl -fsSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 10.0
+  Depois ponha no ~/.bashrc:
+    export DOTNET_ROOT="$HOME/.dotnet"
+    export PATH="$PATH:$HOME/.dotnet:$HOME/.dotnet/tools"
+  Detalhes e uso em csharp.txt.
+
+1.6 Clonar a config
+  git clone <URL-DO-SEU-REPO> ~/.config/nvim
+  nvim
+  (na primeira abertura o lazy.nvim instala os plugins; espere terminar.
+   O mason instala os servidores em segundo plano, veja com :Mason.)
+
+
+--------------------------------------------------------------------------
+2. WINDOWS (terminal Windows, PowerShell)
+--------------------------------------------------------------------------
+
+Recomendado: usar o Windows Terminal + winget (já vem no Windows 10/11).
+Abra o PowerShell e rode:
+
+2.1 Ferramentas base
+  winget install Neovim.Neovim
+  winget install Git.Git
+  winget install BurntSushi.ripgrep.MSVC
+  winget install sharkdp.fd
+  winget install OpenJS.NodeJS.LTS
+  winget install Python.Python.3.12
+  winget install Kitware.CMake
+  winget install GnuWin32.UnZip          (ou 7zip.7zip; o mason precisa de unzip/tar)
+
+  Feche e reabra o terminal depois (atualiza o PATH).
+  tar e curl já vêm no Windows 10/11 modernos.
+
+2.2 Compilador C (OBRIGATÓRIO para o treesitter)
+  Escolha UM:
+    a) Zig (mais simples):     winget install zig.zig
+    b) MinGW/MSYS2 (gcc):      winget install MSYS2.MSYS2
+         depois, no terminal MSYS2 UCRT64:
+           pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make
+         e adicione C:\msys64\ucrt64\bin ao PATH do Windows.
+    c) Visual Studio Build Tools (cl.exe), mais pesado:
+         winget install Microsoft.VisualStudio.2022.BuildTools
+         (marque "Desenvolvimento para desktop com C++")
+  Confira: gcc --version (ou zig version).
+
+  Para C/C++ de verdade, o ideal é o MSYS2/MinGW (gcc/g++/make).
+  ATENÇÃO: lua/lsp/servers/cpp.lua tem
+      --query-driver=/usr/bin/*gcc*,/usr/bin/*g++*
+  Isso é caminho de Linux. No Windows o clangd NÃO vai achar os headers do
+  MinGW por esse padrão. Ajuste para algo como
+      --query-driver=C:/msys64/ucrt64/bin/*g++*,C:/msys64/ucrt64/bin/*gcc*
+  (ou use um compile_commands.json no projeto).
+
+2.3 Nerd Font
+  winget install DEVCOM.JetBrainsMonoNerdFont
+  Depois: Windows Terminal > Configurações > Perfil > Aparência > Fonte >
+  "JetBrainsMono Nerd Font".
+
+2.4 Rust (só se for usar Rust)
+  winget install Rustlang.Rustup
+  rustup component add rustfmt clippy rust-analyzer
+  (Rust no Windows precisa de MSVC Build Tools OU toolchain gnu: o instalador
+   do rustup orienta.)
+
+2.5 .NET SDK (só se for usar C#)
+  winget install Microsoft.DotNet.SDK.10
+  Confira: dotnet --version
+
+2.6 Clipboard
+  Funciona direto no Windows, nada a instalar.
+
+2.7 Clonar a config (o nvim no Windows lê de %LOCALAPPDATA%\nvim)
+  git clone <URL-DO-SEU-REPO> $env:LOCALAPPDATA\nvim
+  nvim
+
+2.8 Pontos de atenção no Windows
+  - O terminal precisa ser o Windows Terminal (o cmd.exe antigo não mostra
+    bem cores/ícones).
+  - Se o mason reclamar de unzip/tar/curl, confira com:
+      where.exe unzip tar curl
+  - Se preferir evitar quase toda a dor de cabeça acima: instale o WSL
+    (wsl --install -d Ubuntu) e siga a seção 1 lá dentro. É o que você já
+    usa hoje (Linux ... WSL2) e funciona melhor com esta config.
+
+
+--------------------------------------------------------------------------
+3. CONFERIR SE DEU CERTO (Linux e Windows)
+--------------------------------------------------------------------------
+
+  Dentro do nvim:
+    :checkhealth          procure erros em vim.lsp, vim.treesitter, mason
+    :Lazy                 todos os plugins instalados?
+    :Mason                os servidores/formatadores estão com check verde?
+    :TSInstallInfo        (ou :checkhealth nvim-treesitter) parsers instalados?
+
+  Esperado no :Mason:
+    basedpyright  ruff  rust-analyzer  clangd  roslyn  neocmakelsp
+    lua-language-server  stylua  clang-format
+
+  Se algum falhar, quase sempre falta uma ferramenta-base:
+    basedpyright/ruff falhou   -> python3-venv / pip
+    pacote npm falhou          -> nodejs/npm
+    parser treesitter falhou   -> compilador C ausente
+    "rg not found" no rename   -> ripgrep
+    ícones quebrados           -> Nerd Font no terminal
+    roslyn não sobe            -> SDK do .NET + .sln/.csproj no projeto
+    rust-analyzer não sobe     -> rustup component add rust-analyzer
+
+
+--------------------------------------------------------------------------
+4. PLUGINS (informativo: o lazy.nvim baixa tudo sozinho)
+--------------------------------------------------------------------------
+
+  lazy.nvim (clonado do GitHub pelo init.lua), catppuccin, nvim-lspconfig,
+  mason + mason-lspconfig + mason-tool-installer, nvim-cmp (+ LuaSnip,
+  friendly-snippets), nvim-treesitter (branch main) + context + textobjects,
+  telescope, neo-tree, harpoon, gitsigns, diffview, neogit, conform,
+  lualine, dropbar, trouble, which-key, autopairs, render-markdown,
+  inc-rename, lsp_signature, nvim-lsp-file-operations, smear-cursor,
+  nvim-web-devicons, plenary, nui.
+
+  A versão exata de cada um está travada em lazy-lock.json (por isso ele
+  vai no git: o mesmo commit = mesmos plugins em qualquer máquina).

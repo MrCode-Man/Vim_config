@@ -17,6 +17,8 @@ return {
       "--rename-file-limit=0", -- renomear sem teto de arquivos (padrão: 50)
       "--limit-references=0", -- find usages mostra todos (padrão: 1000)
       -- deixa o clangd perguntar ao gcc/g++ do sistema onde ficam os headers dele
+      -- No Windows (MSYS2/MinGW) o caminho seria:
+      --   "--query-driver=C:/msys64/ucrt64/bin/*gcc*,C:/msys64/ucrt64/bin/*g++*",
       "--query-driver=/usr/bin/*gcc*,/usr/bin/*g++*",
       "-j=4", -- limita a indexação pra não estourar a RAM
     },
