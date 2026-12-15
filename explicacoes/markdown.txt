@@ -8,3 +8,14 @@ Config no nvim: lua/plugins/markdown.lua
 
 Ao entrar no insert o texto cru aparece sozinho; ao sair, volta a renderizar.
 A renderização é só visual: o conteúdo do arquivo não muda.
+
+No modo normal o arquivo INTEIRO fica renderizado, inclusive a linha do cursor
+(sem pulo pro texto cru em linhas grandes). Isso vem de duas opções:
+  anti_conceal = { enabled = false }       (plugin não "desrenderiza" a linha)
+  win_options.concealcursor = "nvc"        (nvim não desfaz o conceal na linha)
+Consequência: num link [texto](url) você só vê a url no insert ou com <leader>me.
+
+Limitação conhecida: em tabelas largas (que o plugin quebra em células virtuais),
+a linha sob o cursor aparece crua no modo normal e dá um "pulo". É comportamento
+do plugin (pipe_table.wrap = true, o padrão). Dá pra evitar com
+pipe_table = { wrap = false }, mas aí tabelas largas ficam feias; foi desfeito.

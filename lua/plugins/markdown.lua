@@ -22,6 +22,15 @@ return {
       -- texto cru pra voce editar sem a decoracao atrapalhando.
       render_modes = { "n", "c", "t" },
 
+      -- Sem "anti-conceal": a linha do cursor continua renderizada no modo
+      -- normal (nada de pular pro texto cru). O cru so aparece no insert.
+      anti_conceal = { enabled = false },
+      win_options = {
+        -- Por padrao o Neovim desfaz o conceal na linha do cursor; "nvc"
+        -- mantem concealado no normal/visual/comando.
+        concealcursor = { rendered = "nvc" },
+      },
+
       -- Largura dos blocos de codigo / tabelas segue o texto, nao a janela toda
       code = {
         sign = false,
