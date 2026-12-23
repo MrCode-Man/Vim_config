@@ -101,6 +101,9 @@ return {
         },
       })
 
+      -- Python: completa `()` e argumentos obrigatórios ao confirmar função/método
+      require("lsp.python_snippets").setup(cmp, luasnip)
+
       cmp.setup.cmdline("/", { mapping = cmp.mapping.preset.cmdline(), sources = { { name = "buffer" } } })
       cmp.setup.cmdline(":", {
         mapping = cmp.mapping.preset.cmdline({
