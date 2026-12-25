@@ -1,6 +1,6 @@
 PROJETO PYTHON
 ==============
-LSP: basedpyright (tipos) + ruff (lint)    formatador: ruff
+LSP: basedpyright (tipos) + ruff (lint) + pylsp-rope (refatorações)    formatador: ruff
 Config no nvim: lua/lsp/servers/python.lua
 
 ESTRUTURA
@@ -16,7 +16,9 @@ meu_projeto/
 
 INSTALAR (uma vez na máquina)
 -----------------------------
-sudo apt install python3 python3-venv python3-pip
+sudo apt install python3 python3-venv python3-pip pipx
+pipx install python-lsp-server
+pipx inject python-lsp-server pylsp-rope   (adiciona Extract method/variable no <leader>la)
 
 CRIAR DO ZERO
 -------------
@@ -87,6 +89,10 @@ Abra o nvim na raiz do projeto: o basedpyright acha a pasta .venv sozinho.
 Ativar antes (source .venv/bin/activate && nvim .) também vale, e é preciso
 se o venv tiver outro nome ou ficar fora da pasta do projeto.
 Instalou algo com o nvim aberto e o import continua vermelho: <leader>lR.
+Para extrair função/variável: selecione o trecho no visual e aperte <leader>la
+(usa o pylsp-rope, instalado via pipx fora do Mason; depois renomeie com <leader>lr).
+O rope pode criar uma pasta .ropeproject/ na raiz do projeto (ou na pasta do
+arquivo solto); se incomodar no git, coloque .ropeproject/ no .gitignore.
 
 USAR NO DIA A DIA
 -----------------

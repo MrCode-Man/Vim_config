@@ -84,6 +84,10 @@ return {
           end
 
           map("a", acao_rapida,                 "ação rápida / quick fix")
+          -- Em modo visual, usa a seleção inteira (ex.: "Extract into function" no Rust,
+          -- "Extract method" no C#); não reutiliza acao_rapida porque ela só olha a linha do cursor.
+          vim.keymap.set("x", "<leader>la", vim.lsp.buf.code_action,
+            { buffer = args.buf, desc = "LSP: ação rápida / refatorar seleção" })
 
           -- "Importar" estilo JetBrains (<leader>i): pede ao servidor só as ações de
           -- import (rust-analyzer: `use`, basedpyright: import, clangd: #include,
@@ -142,11 +146,13 @@ return {
             vim.notify("Hover automático: " .. tostring(vim.g.hover_automatico))
           end, "alternar hover automático")
 
-          -- C/C++: alterna entre o .c/.cpp e o header
+          -- C/C++: alterna entre o .c/.cpp e o header e adiciona Extract function/method no <leader>la visual
           if client and client.name == "clangd" then
             -- a formatação ao digitar do clangd usaria 2 espaços; o conform já formata ao salvar
             vim.lsp.on_type_formatting.enable(false, { client_id = client.id })
             map("o", "<cmd>LspClangdSwitchSourceHeader<cr>", "alternar source/header")
+            vim.keymap.set("x", "<leader>la", require("lsp.servers.cpp_extract").code_action,
+              { buffer = args.buf, desc = "LSP: ação rápida / extrair função ou método" })
           end
 
           -- Dicas de parâmetros ao digitar
@@ -245,7 +251,7 @@ return {
       -- Padrão usado em todas as linguagens: um servidor faz type-checking,
       -- outro (separado) faz linting. As configs de cada linguagem ficam em
       -- lua/lsp/servers/<linguagem>.lua e cada arquivo devolve { servidor = config }.
-      --   Python  -> basedpyright (tipos) + ruff (lint)
+      --   Python  -> basedpyright (tipos) + ruff (lint) + pylsp/pylsp-rope (refatorações)
       --   Rust    -> rust_analyzer rodando clippy
       --   C/C++   -> clangd com clang-tidy embutido
       --   C#      -> roslyn_ls com os analisadores do .NET
@@ -260,8 +266,14 @@ return {
 
       local nomes = vim.tbl_keys(servidores)
 
+      -- pylsp é instalado globalmente via pipx (com pylsp-rope), fora do Mason,
+      -- senão o Mason instalaria outra cópia sem o plugin e ganharia no PATH.
+      local instalados_pelo_mason = vim.tbl_filter(function(nome)
+        return nome ~= "pylsp"
+      end, nomes)
+
       require("mason-lspconfig").setup({
-        ensure_installed = nomes,
+        ensure_installed = instalados_pelo_mason,
         automatic_enable = false, -- quem liga os servidores é o vim.lsp.enable abaixo
       })
 

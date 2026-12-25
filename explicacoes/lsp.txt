@@ -25,7 +25,7 @@ ERROS E CONSERTOS
 [d / ]d         erro anterior / próximo
 <leader>ld      mostrar o erro/aviso da linha
 <leader>lp      painel de problemas do projeto (Trouble)
-<leader>la      ação rápida / quick fix
+<leader>la      ação rápida / quick fix (no visual: refatorar seleção, ex.: extract method)
 <leader>i       importar o que está faltando (cursor no erro; aplica direto ou lista)
 <leader>lx      ligar/desligar o aviso enquanto digita (modo "chato", começa ligado)
 

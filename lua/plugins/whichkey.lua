@@ -9,7 +9,7 @@ return {
       delay = 300, -- ms parado até o menu aparecer (mesmo valor do timeoutlen)
       spec = {
         { "<leader>g", group = "Git" },
-        { "<leader>l", group = "LSP" },
+        { "<leader>l", group = "LSP", mode = { "n", "x" } },
         { "<leader>m", group = "Markdown" },
         { "<leader>s", group = "Dividir tela" },
         { "<leader>t", group = "Telescope" },

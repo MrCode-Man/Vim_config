@@ -1,7 +1,7 @@
 PROJETO C / C++
 ===============
 LSP: clangd (+ clang-tidy)    formatador: clang-format
-Config no nvim: lua/lsp/servers/cpp.lua e lua/lsp/servers/clangd/config.yaml
+Config no nvim: lua/lsp/servers/cpp.lua, lua/lsp/servers/cpp_extract.lua e lua/lsp/servers/clangd/config.yaml
 CMakeLists.txt: LSP neocmake (lua/lsp/servers/cmake.lua)
 
 ESTRUTURA
